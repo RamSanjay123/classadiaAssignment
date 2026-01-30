@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.classadia</groupId> <artifactId>classadiaAssignment</artifactId>
+
+    <version>0.0.1-SNAPSHOT</version> <properties>
+
+        <maven.compiler.source>1.8</maven.compiler.source>
+
+        <maven.compiler.target>1.8</maven.compiler.target>
+
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <browser>chrome</browser>
+
+        <headless>false</headless>
+
+        <cucumber.version>7.18.0</cucumber.version>
+
+        <testng.version>7.10.2</testng.version>
+
+        <selenium.version>4.22.0</selenium.version>
+
+        <webdrivermanager.version>5.9.0</webdrivermanager.version>
+
+        <extentreports.version>5.1.1</extentreports.version>
+
+        <extentreports.cucumber.adapter.version>1.12.0</extentreports.cucumber.adapter.version>
+
+        <log4j.version>2.23.1</log4j.version>
+
+        <slf4j.version>2.0.13</slf4j.version>
+
+    </properties>
+
+
+
+    <dependencies>
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-java</artifactId>
+
+            <version>${cucumber.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>io.cucumber</groupId>
+
+            <artifactId>cucumber-testng</artifactId>
+
+            <version>${cucumber.version}</version>
+
+            <exclusions>
+
+                <exclusion>
+
+                    <groupId>org.slf4j</groupId>
+
+                    <artifactId>slf4j-api</artifactId>
+
+                </exclusion>
+
+            </exclusions>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.testng</groupId>
+
+            <artifactId>testng</artifactId>
+
+            <version>${testng.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.seleniumhq.selenium</groupId>
+
+            <artifactId>selenium-java</artifactId>
+
+            <version>${selenium.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>io.github.bonigarcia</groupId>
+
+            <artifactId>webdrivermanager</artifactId>
+
+            <version>${webdrivermanager.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>com.aventstack</groupId>
+
+            <artifactId>extentreports</artifactId>
+
+            <version>${extentreports.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>tech.grasshopper</groupId>
+
+            <artifactId>extentreports-cucumber7-adapter</artifactId>
+
+            <version>${extentreports.cucumber.adapter.version}</version>
+
+            <exclusions>
+
+                <exclusion>
+
+                    <groupId>org.slf4j</groupId>
+
+                    <artifactId>slf4j-api</artifactId>
+
+                </exclusion>
+
+            </exclusions>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.slf4j</groupId>
+
+            <artifactId>slf4j-api</artifactId>
+
+            <version>${slf4j.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.apache.logging.log4j</groupId>
+
+            <artifactId>log4j-core</artifactId>
+
+            <version>${log4j.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.apache.logging.log4j</groupId>
+
+            <artifactId>log4j-api</artifactId>
+
+            <version>${log4j.version}</version>
+
+        </dependency>
+
+
+
+        <dependency>
+
+            <groupId>org.apache.logging.log4j</groupId>
+
+            <artifactId>log4j-slf4j2-impl</artifactId>
+
+            <version>${log4j.version}</version>
+
+        </dependency>
+
+    </dependencies>
+
+
+
+    <build>
+
+        <testResources>
+
+            <testResource>
+
+                <directory>src/test/resources</directory>
+
+                <includes>
+
+                    <include>\*\*/\*.feature</include>
+
+                    <include>\*\*/\*.properties</include>
+
+                    <include>\*\*/\*.xml</include> </includes>
+
+            </testResource>
+
+        </testResources>
+
+        <plugins>
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-compiler-plugin</artifactId>
+
+                <version>3.13.0</version> <configuration>
+
+                    <encoding>UTF-8</encoding>
+
+                    <source>${maven.compiler.source}</source>
+
+                    <target>${maven.compiler.target}</target>
+
+                </configuration>
+
+            </plugin>
+
+            <plugin>
+
+                <groupId>org.apache.maven.plugins</groupId>
+
+                <artifactId>maven-surefire-plugin</artifactId>
+
+                <version>3.2.5</version> <configuration>
+
+                    <suiteXmlFiles>
+
+                        <suiteXmlFile>testng.xml</suiteXmlFile> </suiteXmlFiles>
+
+                    <systemPropertyVariables>
+
+                        <browser>${browser}</browser>
+
+                        <headless>${headless}</headless>
+
+                    </systemPropertyVariables>
+
+                </configuration>
+
+            </plugin>
+
+        </plugins>
+
+    </build>
+
+</project>
